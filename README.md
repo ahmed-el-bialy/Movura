@@ -5,25 +5,27 @@
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-%23FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
+[![Case Study](https://img.shields.io/badge/📘-Case%20Study-00D1FF?style=for-the-badge)](CASE_STUDY.md)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue.svg?style=for-the-badge)](https://flutter.dev)
 
 **A modern, dark-themed movie & TV show discovery application built with Flutter, powered by TMDB API and Firebase Backend Services. Experience real-time watchlist synchronization, interactive search, full trailers playback, comprehensive season/episode details, and social authentication — engineered with Clean Feature-First Architecture and Cubit state management.**
 
-[✨ Features](#-features) • [📸 Screenshots](#-screenshots) • [🏗️ Architecture](#-architecture) • [📦 Dependencies](#-dependencies--tech-stack) • [🚀 Getting Started](#-getting-started) • [👤 Author](#-author)
+[✨ Features](#-features) • [📘 Case Study](CASE_STUDY.md) • [📸 Screenshots](#-screenshots) • [🏗️ Architecture](#-architecture) • [📦 Dependencies](#-dependencies--tech-stack) • [🚀 Getting Started](#-getting-started) • [👤 Author](#-author)
 
 </div>
 
 ---
 
-## 🎥 Demo Video
+## 🎥 Demo Video & Product Case Study
 
 <div align="center">
 
 [![Main Demo](https://img.shields.io/badge/▶-Main%20Demo-00D1FF?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/playlist?list=PLGHDB4nGr8K0&si=Bro9Uai9p9glcGuQ)
 [![Latest Update](https://img.shields.io/badge/🆕-Latest%20Update-FFB869?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/9LCJqMSuZno?si=b-7WUOXY8B0IUahe)
+[![Read Case Study](https://img.shields.io/badge/📘-Read%20Case%20Study-00D1FF?style=for-the-badge)](CASE_STUDY.md)
 
-<sub>**Main Demo** — full app walkthrough, start to finish &nbsp;•&nbsp; **Latest Update** — showcasing recent updates & features</sub>
+<sub>**Main Demo** — full app walkthrough &nbsp;•&nbsp; **Latest Update** — showcasing features &nbsp;•&nbsp; **Case Study** — engineering & product blueprint</sub>
 
 </div>
 
@@ -38,6 +40,21 @@
 - Stream official trailers in full-screen with YouTube player integration.
 - Sync collections in real-time via Cloud Firestore (Favorites, To Watch, Watched, and Watch Now).
 - Authenticate via Email/Password or Social logins (Google, Apple, Facebook).
+
+---
+
+## 📘 Product & Engineering Case Study
+
+> 💡 **Interested in the product vision, architectural decisions, and future AI/Social community roadmap?**  
+> Check out the complete [**Movura Product Case Study (`CASE_STUDY.md`)**](CASE_STUDY.md) for a deep dive into the product philosophy and engineering breakdown.
+
+### 🌟 Highlights from the Case Study:
+- 🎯 **The Vision**: Centralizing Movies, TV Shows, Anime, and Regional Productions (Arabic, Asian, Western) into a single unified tracking experience.
+- 🏗️ **Architectural Blueprint**: Clean Feature-First Architecture, `flutter_bloc` Cubits, `get_it` DI, and Retrofit REST serialization.
+- 🔍 **Engineering Trade-offs & Analysis**: Codebase strengths, performance optimizations, and gap analysis (offline caching, push notifications).
+- 🔮 **Future Roadmap**: Transforming Movura into an interactive **Social Community Hub** with episode discussions, user feeds, and **LLM-Powered AI Recommendations**.
+
+👉 **[Read the Full Movura Case Study Document ➔](CASE_STUDY.md)**
 
 ---
 
