@@ -118,7 +118,7 @@
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/search_results.png" width="180"/><br/><sub>Search Results</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p1.png" width="180"/><br/><sub>Movie Details</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p2.png" width="180"/><br/><sub>Movie Details (Cast)</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p3.png" width="180"/><br/><sub>Movie Details (Images)</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/details_p3.png" width="180"/><br/><sub>Movie Details (Images)</sub></td>
 </tr>
 
 <tr height="20"></tr>
