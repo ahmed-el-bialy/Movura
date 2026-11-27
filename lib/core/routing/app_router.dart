@@ -8,7 +8,6 @@ import '../../features/discover/ui/screens/discover_by_genre_screen.dart';
 import '../../features/discover/ui/screens/discover_movies_screen.dart';
 import '../../features/discover/ui/screens/discover_people_screen.dart';
 import '../../features/discover/ui/screens/discover_tv_screen.dart';
-import '../../features/home/ui/screens/home_screen.dart';
 import '../../features/library/ui/screens/library_screen.dart';
 import '../../features/main/ui/main_wrapper_screen.dart';
 import '../../features/movie_details/logic/about/about_cubit.dart';
@@ -130,7 +129,7 @@ class AppRouter {
         );
 
       default:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return MaterialPageRoute(builder: (_) => const SplashScreen());
     }
   }
 }

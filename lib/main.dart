@@ -18,11 +18,11 @@ void main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  // Firestore persistence remains enabled (the platform default). Writes made
-  // while the device is offline are stored locally and synchronized when the
-  // connection returns.
-
-  await dotenv.load(fileName: ".env");
+  try {
+    await dotenv.load(fileName: ".env");
+  } catch (e) {
+    debugPrint("Warning: .env file not found or failed to load: $e");
+  }
   await initDI();
 
   runApp(
@@ -42,15 +42,13 @@ void main() async {
               sl<TopRatedTvSeriesCubit>()..getTopRatedTvSeries(),
         ),
       ],
-      child: Movura(appRouter: AppRouter()),
+      child: const Movura(),
     ),
   );
 }
 
 class Movura extends StatelessWidget {
-  const Movura({super.key, required this.appRouter});
-
-  final AppRouter appRouter;
+  const Movura({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,13 +57,11 @@ class Movura extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       ensureScreenSize: true,
-      builder: (_, child) {
-        return MaterialApp(
-          onGenerateRoute: appRouter.generateRoute,
-          theme: AppTheme.darkTheme,
-          debugShowCheckedModeBanner: false,
-        );
-      },
+      builder: (_, _) => MaterialApp(
+        onGenerateRoute: AppRouter().generateRoute,
+        theme: AppTheme.darkTheme,
+        debugShowCheckedModeBanner: false,
+      ),
     );
   }
 }

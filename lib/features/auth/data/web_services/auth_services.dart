@@ -10,30 +10,17 @@ class AuthServices {
   Future<UserCredential> loginWithEmailAndPassword({
     required String email,
     required String password,
-  }) async {
-    try {
-      return await firebaseAuth.signInWithEmailAndPassword(
-        email: email,
-        password: password,
-      );
-    } catch (e) {
-      rethrow;
-    }
-  }
+  }) =>
+      firebaseAuth.signInWithEmailAndPassword(email: email, password: password);
 
   Future<UserCredential> signUpWithEmailAndPassword({
     required String email,
     required String password,
-  }) async {
-    try {
-      return await firebaseAuth.createUserWithEmailAndPassword(
+  }) =>
+      firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-    } catch (e) {
-      rethrow;
-    }
-  }
 
   Future<UserCredential?> signInWithGoogle() async {
     try {
@@ -45,14 +32,8 @@ class AuthServices {
     }
   }
 
-  Future<UserCredential?> signInWithApple() async {
-    try {
-      final AppleAuthProvider appleProvider = AppleAuthProvider();
-      return await firebaseAuth.signInWithProvider(appleProvider);
-    } catch (e) {
-      rethrow;
-    }
-  }
+  Future<UserCredential?> signInWithApple() =>
+      firebaseAuth.signInWithProvider(AppleAuthProvider());
 
   Future<void> saveUserData({
     required Map<String, dynamic> userData,
@@ -70,11 +51,9 @@ class AuthServices {
 
   Future<Map<String, dynamic>> getUserData({required String uid}) async {
     try {
-      final doc = await firestore
-          .collection('users')
-          .doc(uid).get();
+      final doc = await firestore.collection('users').doc(uid).get();
       return doc.data() ?? {};
-    } catch (e) {
+    } catch (_) {
       return {};
     }
   }
@@ -85,23 +64,20 @@ class AuthServices {
     } catch (_) {}
   }
 
-  Future<void> resetPassword({required String email}) async {
-    await firebaseAuth.sendPasswordResetEmail(email: email);
-  }
+  Future<void> resetPassword({required String email}) =>
+      firebaseAuth.sendPasswordResetEmail(email: email);
 
-  Future<void> updateUserName({required String name}) async {
-    await currentUser?.updateDisplayName(name);
-  }
+  Future<void> updateUserName({required String name}) =>
+      currentUser?.updateDisplayName(name) ?? Future.value();
 
   Future<void> deleteAccount({
     required String email,
     required String password,
   }) async {
-    AuthCredential credential = EmailAuthProvider.credential(
+    final credential = EmailAuthProvider.credential(
       email: email,
       password: password,
     );
-
     await currentUser?.reauthenticateWithCredential(credential);
     await currentUser?.delete();
     await firebaseAuth.signOut();
@@ -112,16 +88,14 @@ class AuthServices {
     required String currentPassword,
     required String newPassword,
   }) async {
-    AuthCredential credential = EmailAuthProvider.credential(
+    final credential = EmailAuthProvider.credential(
       email: email,
       password: currentPassword,
     );
-
     await currentUser?.reauthenticateWithCredential(credential);
     await currentUser?.updatePassword(newPassword);
   }
 
-  Future<void> deleteUserData({required String uid}) async {
-    await firestore.collection('users').doc(uid).delete();
-  }
+  Future<void> deleteUserData({required String uid}) =>
+      firestore.collection('users').doc(uid).delete();
 }

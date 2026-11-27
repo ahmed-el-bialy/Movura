@@ -4,14 +4,13 @@
 
 [![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-%23FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue.svg?style=for-the-badge)](https://flutter.dev)
 
-**A dark-themed movie & TV show discovery app powered by TMDB. Browse trending titles, dive into
-full details — cast, reviews, trailers, and similar content — all wrapped in a clean-architecture
-Flutter codebase with Cubit state management.**
+**A modern, dark-themed movie & TV show discovery application built with Flutter, powered by TMDB API and Firebase Backend Services. Experience real-time watchlist synchronization, interactive search, full trailers playback, comprehensive season/episode details, and social authentication — engineered with Clean Feature-First Architecture and Cubit state management.**
 
-[✨ Features](#-features) • [📸 Screenshots](#-screenshots) • [🏗️ Architecture](#-architecture) • [🚀 Getting Started](#-getting-started) • [👤 Author](#-author)
+[✨ Features](#-features) • [📸 Screenshots](#-screenshots) • [🏗️ Architecture](#-architecture) • [📦 Dependencies](#-dependencies--tech-stack) • [🚀 Getting Started](#-getting-started) • [👤 Author](#-author)
 
 </div>
 
@@ -24,8 +23,7 @@ Flutter codebase with Cubit state management.**
 [![Main Demo](https://img.shields.io/badge/▶-Main%20Demo-00D1FF?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/playlist?list=PLGHDB4nGr8K0&si=Bro9Uai9p9glcGuQ)
 [![Latest Update](https://img.shields.io/badge/🆕-Latest%20Update-FFB869?style=for-the-badge&logo=youtube&logoColor=white)](https://youtube.com/shorts/9LCJqMSuZno?si=b-7WUOXY8B0IUahe)
 
-<sub>**Main Demo** — the full app walkthrough, start to finish &nbsp;•&nbsp; **Latest Update** —
-only the newest changes</sub>
+<sub>**Main Demo** — full app walkthrough, start to finish &nbsp;•&nbsp; **Latest Update** — showcasing recent updates & features</sub>
 
 </div>
 
@@ -33,62 +31,67 @@ only the newest changes</sub>
 
 ## 🎯 Overview
 
-**Movura** is a Flutter entertainment app built on top of **The Movie Database (TMDB) API**. It lets
-users browse trending movies and TV shows, search across both, and open a rich details screen with
-cast & crew, budget/revenue stats (for movies) or season/episode stats (for TV), reviews, trailers,
-and recommendations — all rendered in a premium dark, neon-accented UI.
-
-The project was built as a **CodeAlpha Internship** task and pushed beyond the basic requirements —
-adding Firebase integration, a full custom design system, shimmer loading states, and a reusable
-poster-card component system used across every screen.
-
-### 💡 Key Highlights
-
-- 🎬 **TMDB-Powered Catalog** — Trending, top-rated movies, and top-rated TV series
-- 🔍 **Debounced Search** — Multi-type search (movies, TV, people) with a smart 800ms debounce
-- 📝 **Rich Details Screen** — Cast, companies/networks, images, trailers, reviews, and similar content in tabs
-- 🎥 **In-App Trailer Player** — Full-screen YouTube playback with orientation handling
-- 🌙 **Custom Dark Design System** — Neon-cyan accent palette with 3 custom fonts (Manrope, Montserrat, Sora)
-- 💀 **Shimmer Loading States** — Skeleton loaders for grids, lists, and the details screen
-- 🏗️ **Clean, Feature-Based Architecture** — `data / logic / ui` split per feature
-- 🔌 **Type-Safe Networking** — Retrofit + Dio with a centralized `DioFactory`
-- 🔑 **Dependency Injection** — GetIt service locator wiring services → repos → cubits
-- 🔥 **Firebase Ready** — `firebase_core`, `firebase_auth`, and `cloud_firestore` wired into the app bootstrap
+**Movura** is an entertainment discovery and watchlist companion app built with Flutter and backed by **The Movie Database (TMDB) API** and **Firebase Cloud Services**. It delivers a rich, fluid cinematic experience allowing users to:
+- Browse trending & top-rated movies and TV series with responsive carousels and rails.
+- Search with instant debouncing across movies, series, and people.
+- Inspect full movie, TV show, season, episode, and actor credits.
+- Stream official trailers in full-screen with YouTube player integration.
+- Sync collections in real-time via Cloud Firestore (Favorites, To Watch, Watched, and Watch Now).
+- Authenticate via Email/Password or Social logins (Google, Apple, Facebook).
 
 ---
 
 ## ✨ Features
 
-### 🏠 Home Screen
-- Rotating **category cards** (Popular Movies/TV, Trending Movies/People) with a page indicator
-- **Trending Now**, **Top Rated Movies**, and **Top Rated TV Series** horizontal rails, each backed by its own Cubit
-- Side navigation **drawer** (Profile, Go Pro, Discover Movies, TV Series, Popular People, Logout)
-- Sliver-based scroll with a floating app bar
+### 🏠 Home Screen & Exploration
+- **Spotlight & Category Carousels**: Interactive hero banners showcasing popular and trending media with animated dot indicators.
+- **Dynamic Content Rails**: Isolated Cubits backing horizontal rails for *Trending Now*, *Top Rated Movies*, and *Top Rated TV Series*.
+- **Side Navigation Drawer & Bottom Bar**: Seamless jumping between Home, Discovery, Genre Filters, Actor Directories, Library, and Profile.
+- **Sliver Scaffold**: Smooth collapsible app bar with custom neon cyan & gold accents.
 
-### 🔍 Search
-- Multi-type search across TMDB's `search/multi` endpoint (movies, TV shows, people)
-- 800ms debounce before firing the request to avoid spamming the API on every keystroke
-- Dedicated `PersonCard` for people results, alongside the shared `PosterCard` for titles
-- Shimmer grid while loading, empty-state message when nothing matches
+### 🔍 Search & Multi-Discovery
+- **Debounced Multi-Search**: Real-time unified search across TMDB's `search/multi` (movies, TV shows, and celebrities) with an 800ms debounce controller.
+- **Paginated Category Discovery**: Dedicated infinite-scroll screens for Movies, TV Series, and People.
+- **Discover by Genre**: Genre ID filtering for personalized movie and TV show recommendations.
 
-### 🎞️ Details (Movie & TV)
-- Glassmorphism-style identity card over the backdrop (title, rating, runtime/status, age rating badge)
-- **Movie:** budget, revenue, and runtime stats
-- **TV:** average episode runtime, episode count, and season count, plus a horizontal seasons list
-- Tabbed layout — **About** (cast, companies/networks, images, logos, trailers), **Reviews**, **Similar**
-- "Read more / Read less" storyline text and a horizontally scrollable genre chip list
-- Full-screen YouTube trailer playback with auto-hide controls in landscape
+### 🎞️ Rich Movie & TV Series Details
+- **Glassmorphic Hero Header**: Backdrop artwork with frosted glass cards presenting TMDB score ratings, release dates, age certifications, and runtime.
+- **Movie Financials & Specs**: Budget, box-office revenue formatting, status indicators, and production company logos.
+- **TV Series & Franchise Specs**: Season/episode counts, average episode runtimes, network badges, and horizontal season lists.
+- **Media Tabs**:
+  - **About**: Cast & crew profiles, production networks, backdrops/posters photo galleries, and official video trailers.
+  - **Reviews**: User reviews with relative timestamps (`timeago`) and rating star indicators.
+  - **Similar Content**: Algorithmic recommendations to discover related titles.
+- **Seasons & Episode Explorer**:
+  - **All Seasons**: Full season overview with episode counts.
+  - **Season Details**: Episode breakdowns with air dates, stills, and runtimes.
+  - **Episode Details**: Individual episode storyline, guest stars, and crew profiles.
+- **Watch Providers**: Real-time streaming platform availability (Netflix, Prime Video, Disney+, Apple TV) with direct deep links.
+- **In-App Trailer Player**: YouTube playback in portrait and auto-rotating landscape with controls.
 
-### 🎨 Design System
-- Custom `AppColors` palette (blacks, neon-cyan, gold, cool gray, ice blue) shared across every widget
-- Custom `AppTextStyles` built on **Manrope**, **Montserrat**, and **Sora**
-- Reusable `PosterCard` composed of sub-widgets (top-left media type badge, top-right rating badge, bottom-left title card) used identically across Home, Search, and Details screens
+### 👤 Cast & Celebrity Profiles
+- Full biography with collapsible expand/collapse text toggle.
+- Birthday, place of birth, department, and high-resolution photo gallery.
+- Combined movie and TV acting credits horizontal rail.
+
+### 📚 Cloud Library & Watchlist Collections
+- **Real-Time Cloud Sync**: Backed by **Cloud Firestore** synced to user authentication documents.
+- **4 Dedicated Collections**:
+  - 🍿 **Watch Now**: Currently active viewing list.
+  - 📌 **To Watch**: Bookmarked titles for future viewing.
+  - ✅ **Watched**: Completed watch history.
+  - ❤️ **Favorites**: Loved titles list.
+- **Watchlist Sheet**: One-tap toggle modal to add/remove titles with instant optimistic UI updates.
+
+### 🔐 Authentication & Profile
+- **Firebase Auth**: Secure Email & Password registration, login, and password reset flows.
+- **Social Login Primitives**: Google, Apple, and Facebook sign-in handlers.
+- **Guest / Skip Mode**: Browse all TMDB catalogs without requiring an immediate account.
+- **Profile Screen**: User collection statistics, account management, and secure sign-out.
 
 ---
-## 📸 Screenshots
 
-> Screenshots live in the `screenshots/` folder — update the paths below if you rename or move them.
-> This is a temporary gallery; feel free to swap in a cleaner set once the app is fully polished.
+## 📸 Screenshots
 
 <div align="center">
 
@@ -109,32 +112,31 @@ poster-card component system used across every screen.
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/search_p1.png" width="180"/><br/><sub>Search</sub></td>
 </tr>
 
-<!-- مسافة فاصلة بين الصف الثاني والثالث -->
 <tr height="20"></tr>
 
 <tr>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/search_results.png" width="180"/><br/><sub>Search Results</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p1.png" width="180"/><br/><sub>Movie Details</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p2.png" width="180"/><br/><sub>Movie Details (Cast)</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p3.png" width="180"/><br/><sub>Movie Details (Images/Trailers)</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_details_p3.png" width="180"/><br/><sub>Movie Details (Images)</sub></td>
 </tr>
 
 <tr height="20"></tr>
 
 <tr>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_similar.png" width="180"/><br/><sub>Movie Similar/Recommendations</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/movie_similar.png" width="180"/><br/><sub>Movie Recommendations</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_details_p1.png" width="180"/><br/><sub>TV Details</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_details_p3.png" width="180"/><br/><sub>TV Details (Cast/Companies)</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_details_p3.png" width="180"/><br/><sub>TV Details (Cast)</sub></td>
 <td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_details_p4.png" width="180"/><br/><sub>TV Details (Networks)</sub></td>
 </tr>
 
 <tr height="20"></tr>
 
 <tr>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_anime_p1.png" width="180"/><br/><sub>TV Details (Anime example)</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_similar.png" width="180"/><br/><sub>TV Similar/Recommendations</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/reviews.png" width="180"/><br/><sub>Reviews</sub></td>
-<td align="center" style="padding: 16px 24px;"><img src="screenshots/trailer_player_v.png" width="180"/><br/><sub>Trailer Player (Portrait)</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_anime_p1.png" width="180"/><br/><sub>TV Details (Anime)</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/tv_similar.png" width="180"/><br/><sub>TV Recommendations</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/reviews.png" width="180"/><br/><sub>User Reviews</sub></td>
+<td align="center" style="padding: 16px 24px;"><img src="screenshots/trailer_player_v.png" width="180"/><br/><sub>Trailer Player</sub></td>
 </tr>
 </table>
 
@@ -142,183 +144,107 @@ poster-card component system used across every screen.
 
 ---
 
-## 🛠️ Technical Stack
+## 📦 Dependencies & Tech Stack
 
-<div align="center">
+All packages in Movura are documented below with their precise role and usage:
 
-|      Component        |             Technology              |             Purpose             |
-|:----------------------:|:------------------------------------:|:--------------------------------:|
-|     **Framework**      |               Flutter                |        Cross-platform UI         |
-|      **Language**      |                 Dart                 |         Core development         |
-|  **State Management**  |         flutter_bloc (Cubit)         |      Business logic layer        |
-|    **HTTP Client**     |                  Dio                 |            Networking            |
-|   **Type-Safe API**    |               Retrofit               |         API interfaces           |
-|   **API Generator**    |         retrofit_generator           |        Code generation           |
-|    **JSON Parsing**    | json_annotation / json_serializable  |      Model serialization         |
-|    **Build System**    |             build_runner             |        Code generation           |
-|   **Image Caching**    |        cached_network_image          |       Image optimization         |
-|    **Video Player**    |        youtube_player_flutter        |   ^9.1.3 — Trailer playback      |
-|   **Responsive UI**    |          flutter_screenutil          |        Screen adaptation         |
-|      **Shimmer**       |                shimmer               |       Loading animations         |
-|   **Rating Widget**    |          flutter_rating_bar          |   ^4.0.1 — 5-star review UI      |
-|    **Time Format**     |                timeago                |   ^3.7.1 — Relative timestamps   |
-|  **Expandable Pages**  |          expandable_page_view         |   ^1.3.0 — Synced tab/page swipe |
-|  **Page Indicator**    |          smooth_page_indicator        |   ^2.0.1 — Category carousel dots|
-|  **Service Locator**   |                get_it                |      Dependency injection        |
-|    **Environment**     |            flutter_dotenv             |   ^6.0.1 — `.env` configuration  |
-| **Backend / Auth**     | firebase_core, firebase_auth, cloud_firestore | ^4.12.1 / ^6.5.6 / ^6.7.1 |
-|   **Native Splash**    |          flutter_native_splash        |          Launch screen           |
-|     **App Icons**      |          flutter_launcher_icons       |          Platform icons          |
-|       **Design**       |            Custom Design System       | Neon-dark theme, 3 custom fonts  |
-
-*Version numbers shown are the ones confirmed in `pubspec.yaml`; packages without a version above are used in the code but should be double-checked against your `pubspec.yaml` for the exact pinned version.*
-
-</div>
+| Category | Package | Version | Purpose & Usage in Movura |
+|:---|:---|:---:|:---|
+| **Core & UI Foundations** | `flutter` | SDK | Core Flutter SDK framework |
+| | `material_ui` | `^1.11.0` | Modern Material 3 design components, styling primitives, and theme design tokens |
+| | `cupertino_ui` | `^1.1.6` | iOS-styled UI primitives for cross-platform visual consistency |
+| | `cupertino_icons` | `^2.0.0` | Apple Cupertino icon set for cross-platform widgets |
+| | `flutter_screenutil` | `^5.9.3` | Responsive layout adaptation ensuring consistent component scaling across all screen sizes |
+| **State & DI** | `flutter_bloc` | `^9.1.1` | State management framework utilizing Cubits to isolate logic from presentation views |
+| | `get_it` | `^9.3.0` | Service locator dependency injection registry for singletons, web services, repos, and Cubits |
+| **Networking & API** | `dio` | `^5.11.1` | HTTP client with support for custom interceptors, authorization tokens, and timeouts |
+| | `retrofit` | `^4.10.0` | Type-safe REST client generator transforming TMDB API contracts into Dart async methods |
+| | `pretty_dio_logger` | `^1.4.0` | Pretty HTTP console logger printing formatted network requests, responses, and errors |
+| **Serialization & Env** | `json_annotation` | `^4.12.0` | Declarative metadata annotations for automated model parsing |
+| | `flutter_dotenv` | `^6.0.2` | Loading environment variables and secret TMDB API keys from local `.env` files |
+| **Firebase & Backend** | `firebase_core` | `^5.1.0` | Firebase project initialization and plugin bootstrap |
+| | `firebase_auth` | `^7.0.1` | Firebase Authentication for Email/Password, Google, Apple, and Facebook sign-in |
+| | `cloud_firestore` | `^7.1.0` | Real-time NoSQL Firestore database synchronizing user watchlists and collection states |
+| **Media & Caching** | `cached_network_image` | `^4.0.7` | High-performance network image loader with disk/memory caching for TMDB poster backdrops |
+| | `youtube_player_flutter` | `^10.0.1` | Inline and full-screen YouTube player for official movie & TV trailers |
+| **Animation & UI Helpers**| `flutter_animate` | `^4.5.2` | Declarative animation engine for smooth chaining effects on cards and screens |
+| | `lottie` | `^3.8.2` | Renders smooth vector Lottie animations for splash, empty, and loading states |
+| | `shimmer` | `^4.0.0` | Shimmer effect placeholders for content loading skeletons |
+| | `path_drawing` | `^1.0.1` | Path drawing utility for rendering custom SVG/Vector paths in UI components |
+| | `smooth_page_indicator` | `^3.0.0` | Animated indicator dots for home screen spotlight carousels |
+| | `expandable_page_view` | `^1.3.0` | PageView widget that dynamically auto-resizes its height to fit tab contents |
+| | `infinite_scroll_pagination` | `^5.1.1` | Infinite scroll pagination controller for seamless lazy-loading in discovery grids |
+| | `flutter_rating_bar` | `^4.0.1` | Star rating bar widget for media reviews and title ratings |
+| **Utilities & OS** | `intl` | `^0.20.3` | Date, number, and currency formatting for budgets, box office, and release dates |
+| | `timeago` | `^3.7.1` | Formats raw dates into human-readable relative time strings (e.g., "2 days ago") |
+| | `url_launcher` | `^6.3.3` | Launch external web links (TMDB pages, streaming providers, external resources) |
+| | `share_plus` | `^13.3.1` | Native OS share dialog integration to share movie/TV links with friends |
+| **Branding & Build** | `flutter_native_splash` | `^2.4.8` | Native splash screen generator for Android and iOS launch screens |
+| | `flutter_launcher_icons` | `^0.14.4` | Automated launcher icon generator for creating multi-density app icons |
+| | `rename` | `^3.1.0` | CLI utility to rename application display name and bundle identifiers |
+| **Dev Tools** | `flutter_lints` | `^6.0.0` | Official recommended Flutter linting rules for clean, maintainable code |
+| | `json_serializable` | `^6.15.2` | Code generator producing JSON serialization and deserialization logic |
+| | `retrofit_generator` | `^10.3.3` | Code generator producing type-safe Retrofit HTTP client implementations |
+| | `build_runner` | `^2.17.1` | Unified Dart code generation runner tool |
 
 ---
 
 ## 🏗️ Architecture
 
-### 📁 Project Structure
+Movura adheres to **Clean Architecture** organized with a **Feature-First** structure:
 
 ```
 lib/
-├── main.dart                          # App entry point (Firebase, dotenv, DI bootstrap)
-├── firebase_options.dart              # FlutterFire-generated platform config
+├── main.dart                          # App initialization (Firebase, dotenv, DI, root MultiBlocProvider)
+├── firebase_options.dart              # FlutterFire platform configuration
 │
-├── core/                              # Shared layer
-│   ├── models/                        # actor, company, genre, image, poster, video models
+├── core/                              # Shared foundation layer
+│   ├── constants/                     # api_constants.dart, app_constants.dart
+│   ├── extensions/                    # context, date, money, rating, runtime, routing helpers
+│   ├── helpers/                       # validators.dart, video_player.dart
+│   ├── models/                        # actor, company, genre, image, poster, review, video models
 │   ├── networking/
-│   │   ├── di.dart                    # GetIt service registration
-│   │   └── dio_factory.dart           # Dio instance + auth headers + logging interceptor
+│   │   ├── api_error_handler.dart     # Centralized Dio and Firebase exception handling
+│   │   ├── di.dart                    # GetIt dependency injection registry
+│   │   └── dio_factory.dart           # Dio setup with Bearer tokens & pretty logger
 │   ├── routing/
-│   │   ├── app_router.dart            # onGenerateRoute navigation
-│   │   └── arguments_model.dart       # Typed route arguments
+│   │   ├── app_router.dart            # onGenerateRoute navigator
+│   │   ├── arguments_models.dart      # Type-safe navigation arguments
+│   │   └── route_names.dart           # Central route string constants
 │   ├── theming/
-│   │   ├── app_colors.dart
-│   │   ├── text_styles.dart
-│   │   └── weights.dart
-│   ├── utils/
-│   │   ├── constants/                 # api_constants.dart, app_constants.dart
-│   │   ├── extensions/                # date, money, rating, runtime, routing, status formatters
-│   │   └── helpers/                   # spacing.dart, validators.dart, video_player.dart
-│   └── widgets/                       # PosterCard system, buttons, form fields, skeletons...
+│   │   ├── app_colors.dart            # Neon-cyan, gold, deep black palette
+│   │   ├── app_spacing.dart           # Standardized spacing & sizing tokens
+│   │   ├── app_theme.dart             # Dark theme configuration
+│   │   ├── text_styles.dart           # Typography (Manrope, Montserrat, Sora)
+│   │   └── weights.dart               # Font weight constants
+│   └── widgets/                       # Reusable PosterCard system, buttons, skeletons, navigation
 │
-├── features/
-│   ├── auth/
-│   │   └── ui/screens/                # log_in_screen.dart, sign_up_screen.dart
-│   │
-│   ├── home/
-│   │   ├── data/                      # category_card_model, home_repo, home_web_services
-│   │   ├── logic/                     # trending_content, top_rated_movies, top_rated_tv_series (Cubits)
-│   │   └── ui/                        # home_screen.dart + widgets
-│   │
-│   ├── search/
-│   │   ├── data/                      # search_repo, search_web_services
-│   │   ├── logic/search/              # search_cubit.dart
-│   │   └── ui/                        # custom_search_delegate.dart + widgets
-│   │
-│   └── details/
-│       ├── data/
-│       │   ├── models/movie_models/   # about_model.dart
-│       │   ├── models/tv_models/      # about_tv_series_model.dart
-│       │   ├── models/shared_models/  # review_model.dart, similar_model.dart
-│       │   ├── repos/                 # movies_repo.dart, tv_series_repo.dart
-│       │   └── webs_services/         # movie_web_services.dart, tv_web_services.dart
-│       ├── logic/
-│       │   ├── movie_screen_cubit/    # main_details, reviews, similar_content
-│       │   └── tv_series_cubit/       # about_tv, reviews, similar_content
-│       └── ui/
-│           ├── screens/               # movie_details_screen, tv_series_details_screen, video_screen
-│           └── widgets/               # movie_widgets/, tv_widgets/, shared_widgets/
-│
-assets/
-├── fonts/                              # Manrope-Regular, Montserrat-Regular, Sora-Regular
-└── images/                             # app icons, logos, social login icons
+└── features/                          # Feature modules (data / logic / ui)
+    ├── auth/                          # Login, Sign Up, Forgot Password, Social Auth, AuthCubit
+    ├── home/                          # Spotlight carousel, trending & top rated rails, Cubits
+    ├── search/                        # Multi-search delegate, debounced search Cubit
+    ├── discover/                      # Discover movies, TV, people, and genre filters
+    ├── movie_details/                 # Movie details, trailers, reviews, similar titles, AboutCubit
+    ├── tv_details/                    # TV details, all seasons, season & episode screens, Cubits
+    ├── person_details/                # Actor biography, combined credits, PersonDetailsCubit
+    ├── library/                       # Watchlist collections (Watch Now, To Watch, Watched, Favorites)
+    ├── profile/                       # User profile, statistics, settings, logout
+    ├── see_all/                       # Paginated grid for exploring full category rails
+    ├── main/                          # MainWrapperScreen with persistent bottom navigation
+    └── splash/                        # Animated splash entry screen
 ```
-
-### 🎨 Color Palette
-
-| Swatch | Name | Hex |
-|:---:|:---|:---|
-| 🟦 | Neon Blue | `#00D1FF` |
-| 🟦 | Dark Neon Cyan | `#009191` |
-| ⬛ | Jet Black | `#0A0A0A` |
-| ⬛ | Onyx Black | `#2A2A2A` |
-| 🟡 | Gold | `#FFB869` |
-| 🔴 | Soft Red | `#E57373` |
-| ⚪ | Platinum Gray | `#E5E2E1` |
-| ⚪ | Ice Blue | `#E1FDFF` |
-
-### 🔄 Data Flow
-
-```
-┌──────────────────────────────────────────────────────────┐
-│                    UI (Screens & Widgets)                 │
-│           BlocBuilder listens to Cubit states             │
-└──────────────────────────────────────────────────────────┘
-                            ↑↓
-┌──────────────────────────────────────────────────────────┐
-│                  Cubit (flutter_bloc)                      │
-│   Initial → Loading → Loaded/Success → Failed(message)    │
-└──────────────────────────────────────────────────────────┘
-                            ↑↓
-┌──────────────────────────────────────────────────────────┐
-│                     Repository                             │
-│        Thin abstraction over the web service layer        │
-└──────────────────────────────────────────────────────────┘
-                            ↑↓
-┌──────────────────────────────────────────────────────────┐
-│              Retrofit Web Service (generated)              │
-│           Typed HTTP calls via a shared Dio client         │
-└──────────────────────────────────────────────────────────┘
-                            ↑↓
-┌──────────────────────────────────────────────────────────┐
-│                        TMDB API                            │
-└──────────────────────────────────────────────────────────┘
-```
-
-### 🧠 State Management
-
-Every feature follows the same **Cubit** convention: a `sealed class` state with `Initial`,
-`Loading`, a success state carrying the fetched model, and a `Failed(errorMessage)` state. Cubits
-are registered as **factories** in GetIt and provided per-screen via `BlocProvider` /
-`MultiBlocProvider`, so each screen gets a fresh instance backed by a shared repository singleton.
-
----
-
-## 🌐 API Integration
-
-Movura consumes **The Movie Database (TMDB) API v3**.
-
-| Endpoint | Method | Purpose |
-|:---|:---:|:---|
-| `trending/all/day` | `GET` | Trending movies & TV for the Home screen |
-| `movie/top_rated` | `GET` | Top rated movies |
-| `tv/top_rated` | `GET` | Top rated TV series |
-| `search/multi` | `GET` | Multi-type search (movies, TV, people) |
-| `movie/{id}` | `GET` | Movie details (with `append_to_response=credits,images,videos`) |
-| `tv/{id}` | `GET` | TV series details (same `append_to_response`) |
-| `movie/{id}/reviews` | `GET` | Movie reviews |
-| `tv/{id}/reviews` | `GET` | TV series reviews |
-| `movie/{id}` | `GET` | Similar/recommended movies (`append_to_response=similar,recommendations`) |
-| `tv/{id}` | `GET` | Similar/recommended TV series |
-
-**HTTP Client:** Dio, wrapped by Retrofit-generated interfaces, with a `DioFactory` that injects the
-Bearer read-access token and `api_key` query parameter, plus a `LogInterceptor` for request/response
-debugging.
 
 ---
 
 ## ⚙️ Code Generation
 
-This project relies on `build_runner` for JSON models (`json_serializable`) and the Retrofit HTTP clients.
+Movura relies on `build_runner` for generating JSON serialization files and Retrofit REST clients.
 
 ```bash
-# Generate code once
+# Run code generation once:
 flutter pub run build_runner build --delete-conflicting-outputs
 
-# Watch for changes during development
+# Or watch continuously for file changes:
 flutter pub run build_runner watch --delete-conflicting-outputs
 ```
 
@@ -327,91 +253,52 @@ flutter pub run build_runner watch --delete-conflicting-outputs
 ## 🚀 Getting Started
 
 ### 📋 Prerequisites
+- **Flutter SDK**: `>=3.14.0` (Latest stable channel recommended)
+- **Dart SDK**: `^3.14.0`
+- **TMDB Account & API Key**: Obtain from [themoviedb.org](https://www.themoviedb.org/settings/api)
+- **Firebase Project**: Created in [Firebase Console](https://console.firebase.google.com/)
 
-| Requirement | Purpose |
-|:---:|:---|
-| Flutter SDK | Framework |
-| Dart SDK | Language |
-| TMDB API Key & Read Access Token | [themoviedb.org](https://www.themoviedb.org/settings/api) |
-| Firebase project | `firebase_core` / `firebase_auth` / `cloud_firestore` |
+### 💻 Installation Steps
 
-### 💻 Installation
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/ahmed-el-bialy/Movura.git
+   cd Movura
+   ```
 
-```bash
-# 1. Clone the repository
-git clone https://github.com/ahmed-el-bialy/Movura.git
-cd Movura
+2. **Install project dependencies**:
+   ```bash
+   flutter pub get
+   ```
 
-# 2. Install dependencies
-flutter pub get
+3. **Generate code (models & web services)**:
+   ```bash
+   flutter pub run build_runner build --delete-conflicting-outputs
+   ```
 
-# 3. Generate code (required for models & API clients)
-flutter pub run build_runner build --delete-conflicting-outputs
+4. **Configure Environment Variables**:
+   Create a `.env` file at the root directory of the project:
+   ```env
+   TMDB_API_KEY=your_tmdb_api_key_here
+   TMDB_READ_TOKEN=your_tmdb_read_access_token_here
+   ```
 
-# 4. Set up environment variables — create a .env file at the project root:
-#    TMDB_API_KEY=your_tmdb_api_key
-#    TMDB_READ_TOKEN=your_tmdb_read_access_token
+5. **Configure Firebase**:
+   Run FlutterFire CLI to link your Firebase project:
+   ```bash
+   flutterfire configure
+   ```
 
-# 5. Set up Firebase (if you're wiring up your own project)
-#    flutterfire configure
-
-# 6. Run the app
-flutter run
-```
-
-### 🔑 Environment Variables (`.env`)
-
-```env
-TMDB_API_KEY=your_tmdb_api_key
-TMDB_READ_TOKEN=your_tmdb_read_access_token
-```
-
-These are read via `flutter_dotenv` in `ApiConstants` and injected into every request through `DioFactory`.
-
----
-
-## 🚧 Known Limitations
-
-Based on the current state of the codebase:
-
-- **TV Seasons & Episodes screens** (`tv_seasons_screen.dart`, `tv_episodes_screen.dart`) are routed
-  but currently **empty placeholders** — tapping a season card doesn't open a detail view yet.
-- **Social login buttons** (Google / Facebook / Apple) on the Login and Sign Up screens are UI-only;
-  they aren't wired to actual OAuth/Firebase Auth flows yet.
-- Several **drawer menu items** (Profile, Library, Assistant tab, per-account search) have their
-  navigation commented out pending those screens being built.
-- A few debug `print()` statements (guarded by `kDebugMode`) are still present in the movie/TV
-  screen bodies.
-
-## 🗺️ Roadmap
-
-- [ ] Build out TV Seasons and Episodes detail screens
-- [ ] Wire Firebase Authentication (Email + Google/Facebook/Apple) into Login/Sign Up
-- [ ] Favorites / Watchlist persistence via Cloud Firestore
-- [ ] User profile screen
-- [ ] Advanced search filters (genre, year, rating)
-
----
-
-## 🤝 Contributing
-
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/amazing-feature`
-3. **Regenerate code** after model/API changes: `flutter pub run build_runner build --delete-conflicting-outputs`
-4. **Commit** with clear messages: `git commit -m 'feat: add amazing feature'`
-5. **Push** to your branch and **open a Pull Request**
-
-### Code Style
-- Follow the [Dart style guide](https://dart.dev/guides/language/effective-dart/style)
-- Run `flutter analyze` and `dart format lib/` before committing
+6. **Launch the application**:
+   ```bash
+   flutter run
+   ```
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — see [LICENSE](LICENSE) for details.
-
-> ⚠️ *Update this if your actual license differs — this was not confirmed against a LICENSE file.*
+Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
 
 ---
 
@@ -419,8 +306,8 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 
 <div align="center">
 
-**Ahmed El-Bialy**
-*Flutter Developer*
+**Ahmed El-Bialy**  
+*Flutter & Mobile Application Developer*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ahmedel-bialy/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahmed-el-bialy)
@@ -429,12 +316,8 @@ This project is licensed under the **MIT License** — see [LICENSE](LICENSE) fo
 
 📧 **ah.elbialy.dev@gmail.com** • 📱 **+20 10 2212 1573** • 🌐 [Portfolio](https://ahmedel-bialy.framer.website/)
 
-</div>
-
 ---
 
-<div align="center">
-
-### ⭐ Give this project a star if you found it helpful!
+⭐ **Star this repository if you find it helpful!**
 
 </div>

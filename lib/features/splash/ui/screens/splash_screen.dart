@@ -45,10 +45,13 @@ class _SplashScreenState extends State<SplashScreen>
       final route = user != null
           ? RouteNames.mainScreen
           : RouteNames.logInScreen;
-      if (mounted) context.pushAndRemoveUntil(routeName: route);
-    } catch (_) {
       if (mounted) {
-        context.pushAndRemoveUntil(routeName: RouteNames.logInScreen);
+        await context.pushAndRemoveUntil(routeName: route);
+      }
+    } catch (e) {
+      debugPrint('Splash navigation error: $e');
+      if (mounted) {
+        await context.pushAndRemoveUntil(routeName: RouteNames.logInScreen);
       }
     }
   }

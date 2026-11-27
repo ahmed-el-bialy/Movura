@@ -54,13 +54,11 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
     if (_formKey.currentState!.validate()) {
       final email = _emailController.text.trim();
       context.read<AuthCubit>().resetPassword(email);
+      context.showSnackBar(
+        'Reset link sent to $email',
+        backgroundColor: AppColors.profitGreen,
+      );
       context.pop();
-      if (context.mounted) {
-        context.showSnackBar(
-          'Reset link sent to $email',
-          backgroundColor: AppColors.profitGreen,
-        );
-      }
     }
   }
 

@@ -24,15 +24,17 @@ class LibraryCubit extends Cubit<LibraryState> {
       }
     });
 
-    // A supplied stream makes the cubit independent from the Firebase
-    // singleton (for example, in tests). The default auth stream emits the
-    // current user immediately, so it still starts the library listener.
     if (authStateStream == null && FirebaseAuth.instance.currentUser != null) {
       listenToLibrary();
     }
   }
 
   void listenToLibrary() {
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) {
+      emit(LibraryLoaded(null));
+      return;
+    }
     emit(LibraryLoading());
     _librarySubscription?.cancel();
     _librarySubscription = libraryRepo.getLibraryStream().listen(
@@ -52,22 +54,13 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
 
     final user = currentState.userModel!;
-    List<PosterModel>? list;
-
-    switch (collectionName) {
-      case 'favorites':
-        list = user.favorites;
-        break;
-      case 'toWatch':
-        list = user.toWatch;
-        break;
-      case 'watched':
-        list = user.watched;
-        break;
-      case 'watchNow':
-        list = user.watchNow;
-        break;
-    }
+    final List<PosterModel>? list = switch (collectionName) {
+      'favorites' => user.favorites,
+      'toWatch' => user.toWatch,
+      'watched' => user.watched,
+      'watchNow' => user.watchNow,
+      _ => null,
+    };
 
     if (list == null) return false;
     return list.any((element) => element.id == item.id);
@@ -90,7 +83,6 @@ class LibraryCubit extends Cubit<LibraryState> {
         collectionName: collectionName,
         isAdding: !currentlyIn,
       );
-      // No need to emit success here, the stream listener handles it.
     } catch (e) {
       emit(LibraryError(ApiErrorHandler.handle(e)));
     }

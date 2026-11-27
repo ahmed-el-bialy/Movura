@@ -23,8 +23,8 @@ class AuthRepo {
       );
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
-    } catch (e) {
-      throw e.toString();
+    } catch (_) {
+      rethrow;
     }
   }
 
@@ -48,8 +48,8 @@ class AuthRepo {
       );
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
-    } catch (e) {
-      throw e.toString();
+    } catch (_) {
+      rethrow;
     }
   }
 
@@ -66,8 +66,8 @@ class AuthRepo {
       );
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
-    } catch (e) {
-      throw e.toString();
+    } catch (_) {
+      rethrow;
     }
   }
 
@@ -84,8 +84,8 @@ class AuthRepo {
       );
     } on FirebaseAuthException catch (e) {
       throw _handleAuthException(e);
-    } catch (e) {
-      throw e.toString();
+    } catch (_) {
+      rethrow;
     }
   }
 
@@ -226,9 +226,7 @@ class AuthRepo {
     return {'movies': movies, 'tvSeries': tvSeries};
   }
 
-  Future<UserModel?> signInWithFacebook() async {
-    // Placeholder: Facebook login integration requires native setup (App ID, Secret)
-    // and the flutter_facebook_auth package.
+  Future<UserModel?> signInWithFacebook() {
     throw "Facebook Sign-In is currently being optimized. Please use Google or Email for now.";
   }
 

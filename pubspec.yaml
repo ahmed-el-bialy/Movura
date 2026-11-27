@@ -1,8 +1,6 @@
 name: movura
-description: "A new Flutter project."
-# The following line prevents the package from being accidentally published to
-# pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+description: "A modern movie & TV show discovery Flutter application powered by TMDB and Firebase."
+publish_to: 'none'
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -21,124 +19,110 @@ version: 1.0.0+1
 environment:
   sdk: ^3.14.0
 
-# Dependencies specify other packages that your package needs in order to work.
-# To automatically upgrade your package dependencies to the latest versions
-# consider running `flutter pub upgrade --major-versions`. Alternatively,
-# dependencies can be manually updated by changing the version numbers below to
-# the latest version available on pub.dev. To see which dependencies have newer
-# versions available, run `flutter pub outdated`.
 dependencies:
   flutter:
     sdk: flutter
 
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # UI & Styling Foundations
+  # Apple Cupertino icon set for cross-platform iOS visual consistency
   cupertino_icons: ^2.0.0
-  # Flutter widgets that make it easy to implement the Bloc (Business Logic Component) design pattern.
-  flutter_bloc: ^9.1.1
-  # networking .
-  dio: ^5.11.1
-  retrofit_generator: ^10.3.3
-  retrofit: ^4.10.0
-  pretty_dio_logger: ^1.4.0
-  # A flutter plugin for adapting screen and font size.Guaranteed to look good on different model.
-  flutter_screenutil: ^5.9.3
-  # Flutter library to load and cache network images. Can also be used with placeholder and error widgets.
-  cached_network_image: ^4.0.7
-  # Automatically generate code for converting to and from JSON to annotation .
-  json_annotation: ^4.12.0
-  # Customize Flutter's default white native splash screen with background color and splash image.
-  flutter_native_splash: ^2.4.8
-  # A package which simplifies the task of updating your Flutter app's launcher icon.
-  flutter_launcher_icons: ^0.14.4
-  # Helps you to change or rename your flutter project BundleId and AppName for Ios, Android, macOS and Linux platforms
-  rename: ^3.1.0
-  # Simple direct Service Locator that allows to decouple the interface from a concrete implementation and to access the concrete implementation from everywhere in your App
-  get_it: ^9.3.0
-  # A package provides an easy way to add shimmer effect in Flutter project
-  shimmer: ^4.0.0
-  # Contains code to deal with internationalized/localized messages
-  intl: ^0.20.3
-  # Flutter plugin for playing or streaming inline YouTube videos using the official iFrame player API (powered by youtube_player_iframe).
-  youtube_player_flutter: ^10.0.1
-  # A simple yet fully customizable ratingbar for flutter
-  flutter_rating_bar: ^4.0.1
-  # A library useful for creating fuzzy timestamps.
-  timeago: ^3.7.1
-  # A PageView widget adjusting its height to currently displayed page
-  expandable_page_view: ^1.3.0
-  # Easily configure any flutter application with global variables using a `.env` file.
-  flutter_dotenv: ^6.0.2
-  # Customizable animated page indicator with a set of built-in effects.
-  smooth_page_indicator: ^3.0.0
-  # Open URLs in the browser or other apps.
-  url_launcher: ^6.3.3
-  # Share content via the platform share UI.
-  share_plus: ^13.3.1
-  path_drawing: ^1.0.1
-
-  # High-end cinematic animations
-  flutter_animate: ^4.5.2
-  # Vector animations
-  lottie: ^3.8.2
-
-  #  firebase
-  firebase_core: ^5.1.0
-  firebase_auth: ^7.0.1
-  cloud_firestore: ^7.1.0
-  # google_sign_in removed — using firebase_auth.signInWithProvider(GoogleAuthProvider()) instead.
-
-  # Lazily load and paginate large lists of items.
-  infinite_scroll_pagination: ^5.1.1
-
+  # Modern Material 3 UI design components, styling primitives, and widgets
   material_ui: ^1.11.0
+  # iOS-styled UI primitives for cross-platform visual consistency
   cupertino_ui: ^1.1.6
+  # Responsive screen adaptation tool to ensure consistent UI sizing across all device dimensions
+  flutter_screenutil: ^5.9.3
+
+  # State Management & Service Locator
+  # Predictable state management framework using Cubits to isolate logic from presentation
+  flutter_bloc: ^9.1.1
+  # Service locator for dependency injection wiring repos, services, and Cubits
+  get_it: ^9.3.0
+
+  # Networking & API Layer
+  # Powerful HTTP client supporting interceptors, global headers, and timeout handling
+  dio: ^5.11.1
+  # Type-safe REST client generator transforming TMDB API contracts into Dart methods
+  retrofit: ^4.10.0
+  # Pretty HTTP console logger printing formatted network requests, responses, and errors
+  pretty_dio_logger: ^1.4.0
+
+  # Serialization & Environment
+  # Declarative metadata annotations for automated JSON model serialization
+  json_annotation: ^4.12.0
+  # Loads environment configuration variables (such as TMDB API keys) from local .env files
+  flutter_dotenv: ^6.0.2
+
+  # Firebase Services (Auth, Database & Backend)
+  # Firebase core bootstrap and initialization plugin
+  firebase_core: ^5.1.0
+  # User authentication service supporting Email/Password, Google, Apple, and Facebook sign-in
+  firebase_auth: ^7.0.1
+  # Cloud Firestore NoSQL database for real-time synchronization of user watchlists
+  cloud_firestore: ^7.1.0
+
+  # Media & Cached Images
+  # High-performance network image loader with disk/memory caching for TMDB poster backdrops
+  cached_network_image: ^4.0.7
+  # Inline and full-screen YouTube player for official movie & TV trailers
+  youtube_player_flutter: ^10.0.1
+
+  # Animation & UI Helpers
+  # Declarative animation engine for smooth chaining effects on cards and screens
+  flutter_animate: ^4.5.2
+  # Renders smooth vector Lottie animations for splash, empty, and loading states
+  lottie: ^3.8.2
+  # Shimmer effect placeholders for content loading skeletons
+  shimmer: ^4.0.0
+  # Path drawing utility for rendering custom SVG/Vector paths in UI components
+  path_drawing: ^1.0.1
+  # Animated indicator dots for home screen spotlight carousels
+  smooth_page_indicator: ^3.0.0
+  # PageView widget that dynamically auto-resizes its height to fit tab contents
+  expandable_page_view: ^1.3.0
+  # Infinite scroll pagination controller for seamless lazy-loading in discovery grids
+  infinite_scroll_pagination: ^5.1.1
+  # Star rating bar widget for media reviews and title ratings
+  flutter_rating_bar: ^4.0.1
+
+  # Utilities, Sharing & Formatting
+  # Date, number, and currency formatting for budgets, box office, and release dates
+  intl: ^0.20.3
+  # Formats raw dates into human-readable relative time strings (e.g., "2 days ago")
+  timeago: ^3.7.1
+  # Launch external web links (TMDB pages, streaming providers, external resources)
+  url_launcher: ^6.3.3
+  # Native OS share dialog integration to share movie/TV links with friends
+  share_plus: ^13.3.1
+
+  # App Branding & Configuration
+  # Native splash screen generator for Android and iOS launch screens
+  flutter_native_splash: ^2.4.8
+  # Automated launcher icon generator for creating multi-density app icons
+  flutter_launcher_icons: ^0.14.4
+  # CLI utility to rename application display name and bundle identifiers
+  rename: ^3.1.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
+  # Official recommended Flutter linting rules for clean, maintainable code
   flutter_lints: ^6.0.0
-
-  # Automatically generate code for converting to and from JSON by annotating Dart classes.
+  # Code generator for JSON model serialization and deserialization
   json_serializable: ^6.15.2
-
-  # A build system for Dart code generation and modular compilation.
+  # Code generator producing type-safe Retrofit HTTP clients
+  retrofit_generator: ^10.3.3
+  # Unified Dart code generation runner tool
   build_runner: ^2.17.1
 
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
-
-  # The following line ensures that the Material Icons font is
-  # included with your application, so that you can use the icons in
-  # the material Icons class.
   uses-material-design: true
 
-  # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
     - .env
 
-  #   - images/a_dot_ham.jpeg
-
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/to/resolution-aware-images
-
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/to/asset-from-package
-
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
   fonts:
     - family: Manrope
       fonts:
@@ -149,8 +133,3 @@ flutter:
     - family: Sora
       fonts:
         - asset: assets/fonts/Sora-Regular.ttf
-  #       - asset: fonts/TrajanPro_Bold.ttf
-  #         weight: 700
-  #
-  # For details regarding fonts from package dependencies,
-  # see https://flutter.dev/to/font-from-package

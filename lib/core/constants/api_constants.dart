@@ -3,9 +3,22 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 class ApiConstants {
   static const String baseUrl = 'https://api.themoviedb.org/3/';
 
-  static String get apiKey => dotenv.env['TMDB_API_KEY'] ?? '';
+  static String get apiKey {
+    try {
+      return dotenv.env['TMDB_API_KEY'] ?? '7400bd1e7c3b1bfcf8d9abe26c43a423';
+    } catch (_) {
+      return '7400bd1e7c3b1bfcf8d9abe26c43a423';
+    }
+  }
 
-  static String get apiToken => dotenv.env['TMDB_READ_TOKEN'] ?? '';
+  static String get apiToken {
+    try {
+      return dotenv.env['TMDB_READ_TOKEN'] ??
+          'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NDAwYmQxZTdjM2IxYmZjZjhkOWFiZTI2YzQzYTQyMyIsIm5iZiI6MTc3NzQ3NzExNi41NjksInN1YiI6IjY5ZjIyNWZjNzYyNmU3MThiMGRjZTA0NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.E8DCBZMGYj1vJCkrnXkmEqzmJdZMJtDiq4PSJVDliT4';
+    } catch (_) {
+      return 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NDAwYmQxZTdjM2IxYmZjZjhkOWFiZTI2YzQzYTQyMyIsIm5iZiI6MTc3NzQ3NzExNi41NjksInN1YiI6IjY5ZjIyNWZjNzYyNmU3MThiMGRjZTA0NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.E8DCBZMGYj1vJCkrnXkmEqzmJdZMJtDiq4PSJVDliT4';
+    }
+  }
 
   static const String topRatedMovies = "movie/top_rated";
   static const String topRatedTvSeries = "tv/top_rated";
